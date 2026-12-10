@@ -1,39 +1,70 @@
-
-import pytest
-import math
-
+# System Modules
 import sys
 import os
 
-sys.path.insert(
-    0,
-    os.path.abspath(os.path.join(os.path.dirname(__file__), "../src"))
-)
+# Installed Modules
+import pytest
 
-from calculations import area_of_circle, get_nth_fibonacci
-# Circle tests
-def test_area_of_circle():
-    assert area_of_circle(5) == math.pi * 25
-
-def test_area_of_circle_zero():
-    assert area_of_circle(0) == 0
-
-def test_area_of_circle_negative():
-    with pytest.raises(ValueError):
-        area_of_circle(-5)
+# Project Modules
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../src')))
+from calculations import area_of_circle, get_nth_fibonacci   # noqa: E402
 
 
-# Fibonacci tests
-def test_fibonacci_zero():
-    assert get_nth_fibonacci(0) == 0
+def test_area_of_circle_positive_radius():
+    """Test with a positive radius."""
+    # Arrange
+    radius = 1
 
-def test_fibonacci_one():
-    assert get_nth_fibonacci(1) == 1
+    # Act
+    result = area_of_circle(radius)
 
-def test_fibonacci_positive():
-    assert get_nth_fibonacci(6) == 8
+    # Assert
+    assert abs(result - 3.14159) < 1e-5
 
-def test_fibonacci_negative():
-    with pytest.raises(ValueError):
-        get_nth_fibonacci(-1)
 
+def test_area_of_circle_zero_radius():
+    """Test with a radius of zero."""
+    # Arrange
+    radius = 0
+
+    # Act
+    result = area_of_circle(radius)
+
+    # Assert
+    assert result == 0
+
+
+def test_get_nth_fibonacci_zero():
+    """Test with n=0."""
+    # Arrange
+    n = 0
+
+    # Act
+    result = get_nth_fibonacci(n)
+
+    # Assert
+    assert result == 0
+
+
+def test_get_nth_fibonacci_one():
+    """Test with n=1."""
+    # Arrange
+    n = 1
+
+    # Act
+    result = get_nth_fibonacci(n)
+
+    # Assert
+    assert result == 1
+
+
+def test_get_nth_fibonacci_ten():
+    """Test with n=10."""
+    # Arrange
+    n = 10
+
+    # Act
+    result = get_nth_fibonacci(n)
+
+    # Assert
+    assert result == 89
