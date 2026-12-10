@@ -7,6 +7,8 @@ on:
     paths:
       - .github/workflows/python-package.yml
       - .github/workflows/python-coverage.yml
+  workflow_dispatch:      
+
 
 permissions:
   contents: read
