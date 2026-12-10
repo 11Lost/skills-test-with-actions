@@ -36,3 +36,4 @@ def test_fibonacci_positive():
 def test_fibonacci_negative():
     with pytest.raises(ValueError):
         get_nth_fibonacci(-1)
+
